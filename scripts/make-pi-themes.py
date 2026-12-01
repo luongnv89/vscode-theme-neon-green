@@ -385,10 +385,6 @@ def _palette_base_green(palette):
     raise KeyError("palette has no green slot")
 
 
-def _palette_added_green(palette):
-    return palette.get("diffAdd") or _palette_base_green(palette)
-
-
 def _palette_bright_green(palette):
     green = _palette_base_green(palette)
     accent = palette.get("accent")
@@ -399,7 +395,7 @@ def _palette_bright_green(palette):
 
 def fix_terminal_git_green(colors, palette):
     """Pin terminal/git added greens after UI remap (accent shares source hexes)."""
-    green = _palette_added_green(palette)
+    green = palette.get("diffAdd") or _palette_base_green(palette)
     bright = _palette_bright_green(palette)
     colors["terminal.ansiGreen"] = green
     colors["terminal.ansiBrightGreen"] = bright
