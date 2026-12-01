@@ -7,6 +7,7 @@ syntax), preserving keys, order, and 8-digit alpha suffixes. This module
 owns the primitives they previously duplicated: HEX_RE, remap, walk, and
 the leftover-hex verifier.
 """
+import json
 import re
 from collections import OrderedDict
 
@@ -36,6 +37,27 @@ def walk(node, table):
     if isinstance(node, list):
         return [walk(x, table) for x in node]
     return remap(node, table)
+
+
+def remap_theme(src, name, ui_map, syntax_map, bg, fg):
+    """Load base theme *src*, rename it, remap "colors" through *ui_map* and
+    the token sections through *syntax_map*, then pin editor bg/fg."""
+    data = json.loads(src.read_text(), object_pairs_hook=OrderedDict)
+    data["name"] = name
+
+    out = OrderedDict()
+    for key, val in data.items():
+        if key == "colors":
+            out[key] = walk(val, ui_map)
+        elif key in ("tokenColors", "semanticTokenColors"):
+            out[key] = walk(val, syntax_map)
+        else:
+            out[key] = val
+
+    out["colors"]["editor.background"] = bg
+    out["colors"]["editor.foreground"] = fg
+    out["colors"]["foreground"] = fg
+    return out
 
 
 def leftover_hexes(text, allowed):

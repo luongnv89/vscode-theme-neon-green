@@ -11,14 +11,13 @@ Palette source: sst/opencode default "opencode" theme (dark mode).
 """
 import json
 import sys
-from collections import OrderedDict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))  # sibling import when loaded by path (tests)
 
-from hex_remap import HEX_RE, leftover_hexes, remap, walk  # noqa: E402
+from hex_remap import HEX_RE, leftover_hexes, remap, remap_theme, walk  # noqa: E402
 
 THEMES = HERE.parent / "themes"
 SRC = THEMES / "neon-green-color-theme.json"
@@ -169,23 +168,9 @@ SYNTAX_MAP = {
 
 
 def main():
-    data = json.loads(SRC.read_text(), object_pairs_hook=OrderedDict)
-    data["name"] = "OpenCode — Dark"
-
-    out = OrderedDict()
-    for key, val in data.items():
-        if key == "colors":
-            out[key] = walk(val, UI_MAP)
-        elif key in ("tokenColors", "semanticTokenColors"):
-            out[key] = walk(val, SYNTAX_MAP)
-        else:
-            out[key] = val
-
-    # Top-level editor background/foreground come from "colors"; also set the
-    # global accent-y bits explicitly to opencode values for safety.
-    out["colors"]["editor.background"] = OC["bg"]
-    out["colors"]["editor.foreground"] = OC["ink"]
-    out["colors"]["foreground"] = OC["ink"]
+    # Top-level editor background/foreground come from "colors"; remap_theme
+    # also pins them explicitly to opencode values for safety.
+    out = remap_theme(SRC, "OpenCode — Dark", UI_MAP, SYNTAX_MAP, OC["bg"], OC["ink"])
 
     DST.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     print(f"Wrote {DST}")
