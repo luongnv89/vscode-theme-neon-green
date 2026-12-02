@@ -18,14 +18,13 @@ unrelated roles like keywords, so a blind remap would mis-color them).
 """
 import json
 import sys
-from collections import OrderedDict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))  # sibling import when loaded by path (tests)
 
-from hex_remap import HEX_RE, leftover_hexes, remap, walk  # noqa: E402
+from hex_remap import HEX_RE, leftover_hexes, remap, remap_theme, walk  # noqa: E402
 
 THEMES = HERE.parent / "themes"
 DARK_BASE = THEMES / "neon-green-color-theme.json"
@@ -386,10 +385,6 @@ def _palette_base_green(palette):
     raise KeyError("palette has no green slot")
 
 
-def _palette_added_green(palette):
-    return palette.get("diffAdd") or _palette_base_green(palette)
-
-
 def _palette_bright_green(palette):
     green = _palette_base_green(palette)
     accent = palette.get("accent")
@@ -400,7 +395,7 @@ def _palette_bright_green(palette):
 
 def fix_terminal_git_green(colors, palette):
     """Pin terminal/git added greens after UI remap (accent shares source hexes)."""
-    green = _palette_added_green(palette)
+    green = palette.get("diffAdd") or _palette_base_green(palette)
     bright = _palette_bright_green(palette)
     colors["terminal.ansiGreen"] = green
     colors["terminal.ansiBrightGreen"] = bright
@@ -428,21 +423,7 @@ def main():
         ui_map = build_map(ui_roles, pal)
         syn_map = build_map(syn_roles, pal)
 
-        data = json.loads(src.read_text(), object_pairs_hook=OrderedDict)
-        data["name"] = theme["name"]
-
-        out = OrderedDict()
-        for key, val in data.items():
-            if key == "colors":
-                out[key] = walk(val, ui_map)
-            elif key in ("tokenColors", "semanticTokenColors"):
-                out[key] = walk(val, syn_map)
-            else:
-                out[key] = val
-
-        out["colors"]["editor.background"] = pal["editorBg"]
-        out["colors"]["editor.foreground"] = pal["ink"]
-        out["colors"]["foreground"] = pal["ink"]
+        out = remap_theme(src, theme["name"], ui_map, syn_map, pal["editorBg"], pal["ink"])
         fix_terminal_git_green(out["colors"], pal)
         fix_diff_entries(out["tokenColors"], pal)
 

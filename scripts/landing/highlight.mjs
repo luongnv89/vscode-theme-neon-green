@@ -10,19 +10,15 @@ import { escapeAttr, sanitizeUrl, slugify } from './sanitize.mjs';
 // lang outside this set falls back to 'text' in the code renderer below.
 const SHIKI_LANGS = ['text', 'bash', 'ts', 'python', 'rust', 'json'];
 
+const LANG_ALIASES = new Map(Object.entries({
+  typescript: 'ts', javascript: 'js', py: 'python', rs: 'rust',
+  sh: 'bash', shell: 'bash', zsh: 'bash', md: 'markdown',
+}));
+
 const normalizeLang = (lang) => {
   if (!lang) return 'text';
   const value = lang.toLowerCase();
-  if (['ts', 'typescript'].includes(value)) return 'ts';
-  if (['js', 'javascript'].includes(value)) return 'js';
-  if (['py', 'python'].includes(value)) return 'python';
-  if (['rs', 'rust'].includes(value)) return 'rust';
-  if (['sh', 'bash', 'shell', 'zsh'].includes(value)) return 'bash';
-  if (['json'].includes(value)) return 'json';
-  if (['md', 'markdown'].includes(value)) return 'markdown';
-  if (['html'].includes(value)) return 'html';
-  if (['css'].includes(value)) return 'css';
-  return value;
+  return LANG_ALIASES.get(value) ?? value;
 };
 
 // Only `darkTheme` is ever rendered (renderMarkdown's themeName), so the

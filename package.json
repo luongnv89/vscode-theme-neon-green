@@ -54,73 +54,74 @@
     "test": "node --test --experimental-test-coverage tests/*.test.mjs"
   },
   "devDependencies": {
+    "fast-check": "^4.11.0",
     "marked": "^18.0.13",
     "shiki": "^4.4.3"
   },
   "contributes": {
     "themes": [
       {
-        "label": "Neon Green \u2014 Dark Terminal",
+        "label": "Neon Green — Dark Terminal",
         "uiTheme": "vs-dark",
         "path": "./themes/neon-green-color-theme.json"
       },
       {
-        "label": "Neon Green \u2014 Midnight",
+        "label": "Neon Green — Midnight",
         "uiTheme": "vs-dark",
         "path": "./themes/neon-green-midnight-color-theme.json"
       },
       {
-        "label": "Neon Green \u2014 Light",
+        "label": "Neon Green — Light",
         "uiTheme": "vs",
         "path": "./themes/neon-green-light-color-theme.json"
       },
       {
-        "label": "Neon Green \u2014 Liquid Glass",
+        "label": "Neon Green — Liquid Glass",
         "uiTheme": "vs-dark",
         "path": "./themes/neon-green-liquid-glass-color-theme.json"
       },
       {
-        "label": "Soft Glow \u2014 Dark",
+        "label": "Soft Glow — Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/soft-glow-dark-color-theme.json"
       },
       {
-        "label": "Soft Glow \u2014 Light",
+        "label": "Soft Glow — Light",
         "uiTheme": "vs",
         "path": "./themes/soft-glow-light-color-theme.json"
       },
       {
-        "label": "OpenCode \u2014 Dark",
+        "label": "OpenCode — Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/opencode-color-theme.json"
       },
       {
-        "label": "Hermes Agent \u2014 Dark",
+        "label": "Hermes Agent — Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/hermes-agent-dark-color-theme.json"
       },
       {
-        "label": "Aura \u2014 Dark",
+        "label": "Aura — Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/aura-color-theme.json"
       },
       {
-        "label": "Omarchy \u2014 Dark",
+        "label": "Omarchy — Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/omarchy-color-theme.json"
       },
       {
-        "label": "Synthwave '84 \u2014 Dark",
+        "label": "Synthwave '84 — Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/synthwave-84-color-theme.json"
       },
       {
-        "label": "Zed \u2014 Dark",
+        "label": "Zed — Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/zed-dark-color-theme.json"
       },
       {
-        "label": "Zed \u2014 Light",
+        "label": "Zed — Light",
         "uiTheme": "vs",
         "path": "./themes/zed-light-color-theme.json"
       }
