@@ -54,7 +54,7 @@ Two generator toolchains produce derivable artifacts from the theme palettes:
 
 ### Tests (`tests/`)
 
-`npm test` runs the `node --test` smoke suite: theme-JSON schema checks against `contributes.themes`, plus characterization tests for the Python generators' `remap`/`walk` functions (spawned via `python3`, skipped when it is not on PATH).
+`npm test` runs the `node --test` suite: theme-JSON schema checks against `contributes.themes`, characterization tests for the Python generators' `remap`/`walk` functions (spawned via `python3`, skipped when it is not on PATH) and the landing highlighter's language normalization, landing-generator tests, and `fast-check` property tests, one per past bug fix. `verification/INV-005.smt2` holds a Z3 proof that `sanitizeCssColor` never returns CSS/HTML-breaking characters; it is run manually with `z3`, not by `npm test`.
 
 ### Assets
 

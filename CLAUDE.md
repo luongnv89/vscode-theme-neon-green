@@ -22,7 +22,8 @@ Recorded commands an agent can run from a fresh checkout:
   (`scripts/generate-landing.mjs` → `docs/index.html`); the build/CI stand-in
 - `npm test` — run the smoke test suite (`node --test` over `tests/*.test.mjs`:
   theme-JSON schema vs `contributes.themes`, plus Python generator remap/walk
-  characterization; emits a coverage table). The generator tests need `python3`
+  characterization, plus `fast-check` property tests per past bug fix; emits a
+  coverage table). The generator tests need `python3`
   on PATH and are skipped when it is absent
 - `python3 scripts/make-pi-themes.py`, `python3 scripts/make-opencode-theme.py`
   — palette-driven theme generators (require Python 3)
@@ -38,6 +39,7 @@ Recorded commands an agent can run from a fresh checkout:
 | `scripts/` | Generators — Node (`generate-landing.mjs` + `landing/` modules) and Python (`make-*.py`) |
 | `docs/` | DEVELOPMENT.md (toolchain + recorded commands), ARCHITECTURE.md, generated landing page |
 | `examples/` | `theme-showcase.md` for manual multi-language visual checks |
+| `tests/`, `verification/` | `node --test` suites (schema, generator characterization, `fast-check` property tests); Z3 proof `INV-005.smt2` (run manually with `z3`) |
 
 ## Conventions
 

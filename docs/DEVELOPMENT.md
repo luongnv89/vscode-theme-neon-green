@@ -23,14 +23,24 @@ Recorded commands an agent can run from a fresh checkout:
 
 ## Testing
 
-Automated smoke tests live in `tests/` and run with `npm test` (`node --test`,
-no extra dependencies):
+Automated tests live in `tests/` and run with `npm test` (`node --test`;
+property tests use the `fast-check` devDependency installed by `npm ci`):
 
 - `tests/theme-schema.test.mjs` — every `contributes.themes[].path` exists and
   each registered theme JSON parses with `name`, `colors`, and `tokenColors`
 - `tests/generators.test.mjs` — characterization tests for the `remap`/`walk`
   functions in the Python generators (spawned via `python3`; skipped when it is
   not on PATH)
+- `tests/generate-landing.test.mjs` — landing-page generator tests
+- `tests/characterize-normalize-lang.test.mjs` — characterization of the landing
+  highlighter's language-alias normalization
+- `tests/property-*.test.mjs` — `fast-check` property tests, one per past bug
+  fix, guarding against regressions
+
+Formal proofs live in `verification/`: `INV-005.smt2` is a Z3 proof that the
+`sanitizeCssColor` allowlist never returns CSS/HTML-breaking characters
+(run `z3 -T:600 verification/INV-005.smt2`, expect `unsat`; Z3 is optional and
+not part of `npm test` or CI).
 
 Manual visual check:
 

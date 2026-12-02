@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.7.1 — 2026-12-02
+
+### Tests
+
+- Added `fast-check` property tests, one per past bug fix (#5, #14, #17, #24, #29), plus a characterization test for the landing highlighter's language normalization — suite grows from 79 to 101 tests (#57)
+- Added `verification/INV-005.smt2`, a Z3 proof that the `sanitizeCssColor` allowlist can never return CSS/HTML-breaking characters (#57)
+
+### Maintenance
+
+- Added a shared `remap_theme` helper to `scripts/hex_remap.py`, removing the load/rename/walk logic duplicated in `make-pi-themes.py` and `make-opencode-theme.py`; generated theme JSON and `docs/index.html` stay byte-identical (#57)
+- Replaced the landing highlighter's `normalizeLang` if-chain with an alias map (#57)
+- Added `fast-check` as a devDependency for the property tests (#57)
+
+**Full Changelog**: https://github.com/luongnv89/vscode-theme-neon-green/compare/v1.7.0...v1.7.1
+
 ## v1.7.0 — 2026-09-20
 
 ### Features
